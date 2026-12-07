@@ -168,7 +168,7 @@ class QueueManager:
                 'response.at': {'$exists': False}
             },
             {'$set': {'startedAt': datetime.utcnow()}},
-            {'sort': {'priority': -1}}
+            sort=[('priority', -1)]
         )
         if user_document:
             users_to_analyse.append(user_document)
